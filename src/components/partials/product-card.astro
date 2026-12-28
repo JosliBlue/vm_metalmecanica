@@ -8,50 +8,48 @@ interface Props {
     title: string;
     items: string[];
     image: ImageMetadata;
+    alt: string;
 }
 
-const { icon, title, items, image } = Astro.props;
+const { icon, title, items, image, alt } = Astro.props;
 ---
 
-<div
-    class="product-card group relative overflow-hidden rounded-2xl md:rounded-[2.5rem] bg-(--card-background) border border-(--card-background) hover:border-(--primary)/50 transition-all duration-300"
->
+<div class="product-card group relative overflow-hidden rounded-2xl md:rounded-[2.5rem] bg-(--card-background) border border-(--card-background) hover:border-(--primary)/50 transition-all duration-300">
     <!-- Imagen de fondo en móvil -->
     <div class="absolute inset-0 md:hidden">
         <Image
             src={image}
-            alt={title}
+            alt={alt}
+            widths={[480, 768, 1080, 1280]}
+            sizes="(min-width: 1344px) 628px, (min-width: 768px) 50vw, 100vw"
             loading="lazy"
             decoding="async"
             class="w-full h-full object-cover"
         />
-        <div
-            class="absolute inset-0 bg-linear-to-l from-(--card-background)/85 via-(--card-background)/90 to-(--card-background)/95"
-        >
-        </div>
+        <div class="absolute inset-0 bg-linear-to-l from-(--card-background)/85 via-(--card-background)/90 to-(--card-background)/95"></div>
     </div>
 
     <!-- Imagen normal en desktop -->
     <div class="relative h-80 overflow-hidden hidden md:block">
         <Image
             src={image}
-            alt={title}
+            alt={alt}
+            widths={[480, 768, 1080, 1280]}
+            sizes="(min-width: 1344px) 628px, (min-width: 768px) 50vw, 100vw"
             loading="lazy"
             decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <!-- Capa de opacidad al hacer hover -->
         <div class="absolute inset-0 bg-linear-to-t from-black/80 to-transparent group-hover:bg-black/70 transition-colors duration-300"></div>
-        
+
         <!-- Título e icono centrados (ocultos por defecto, visibles en hover) -->
         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <div class="flex items-center gap-3">
                 <div class="size-12 rounded-full bg-(--primary) flex items-center justify-center text-white">
                     <Icon name={icon} class="size-7" />
                 </div>
-                <h3 class="text-white text-2xl font-bold">
-                    {title}
-                </h3>
+                <h3 class="text-white text-2xl font-bold">{title}</h3>
             </div>
         </div>
     </div>
@@ -59,26 +57,20 @@ const { icon, title, items, image } = Astro.props;
     <!-- Contenido -->
     <div class="p-6 space-y-4 relative z-10">
         <!-- Icono circular con fondo (solo móvil) -->
-        <div
-            class="size-12 rounded-full bg-(--primary)/10 flex items-center justify-center text-(--primary) md:hidden"
-        >
+        <div class="size-12 rounded-full bg-(--primary)/10 flex items-center justify-center text-(--primary) md:hidden">
             <Icon name={icon} class="size-7" />
         </div>
 
         <!-- Título (solo móvil) -->
-        <h3 class="text-white text-2xl font-bold md:hidden">
-            {title}
-        </h3>
+        <h3 class="text-white text-2xl font-bold md:hidden">{title}</h3>
 
         <ul class="space-y-2">
-            {
-                items.map((item) => (
-                    <li class="flex items-center gap-2 text-base md:text-sm text-gray-300">
-                        <Icon name="lucide:check-circle" class="size-4 text-(--primary)" />
-                        <span>{item}</span>
-                    </li>
-                ))
-            }
+            {items.map((item) => (
+                <li class="flex items-center gap-2 text-base md:text-sm text-gray-300">
+                    <Icon name="lucide:check-circle" class="size-4 text-(--primary)" />
+                    <span>{item}</span>
+                </li>
+            ))}
         </ul>
     </div>
 </div>

@@ -1,10 +1,10 @@
 <table align="center" border="0" style="border:none;">
   <tr>
     <td align="center" valign="middle">
-      <img src="./public/svg_white.svg" width="100" alt="VM Metalmecánica" />
+      <img src="./src/assets/logo.png" width="100" alt="VM Metalmecánica" />
     </td>
     <td align="center" valign="middle">
-      <span style="font-size: 24px; font-weight: bold; color: #b01e38;">VM METALMECÁNICA</span>
+      <span style="font-size: 24px; font-weight: bold; color: #bf0811;">VM METALMECÁNICA</span>
     </td>
     <td align="center" valign="middle">
       <span style="font-size: 50px; color: #555;">×</span>

@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { business } from '@/data/business';
 
 const contactData = {
     title: 'Visita Nuestro Taller',
@@ -12,13 +13,14 @@ const contactInfo = [
     {
         icon: 'lucide:map-pin',
         title: 'Ubicación',
-        info: 'Huachi La Magdalena',
-        extra: 'Ambato - Tungurahua',
+        info: business.sector,
+        extra: `${business.city} - ${business.province}`,
     },
     {
         icon: 'ic:outline-whatsapp',
         title: 'Contacto',
-        info: '099 323 9185',
+        info: business.phoneDisplay,
+        href: `tel:${business.phone}`,
         extra: 'Le contactaremos pronto',
     },
     {
@@ -40,59 +42,64 @@ const contactInfo = [
     <div class="w-full flex justify-center px-4 md:px-6 lg:p-8">
         <div class="w-full max-w-7xl">
             <div class="mb-8">
-                <h2 class="text-white text-4xl md:text-4xl font-bold mb-4">
-                    {contactData.title}
-                </h2>
+                <h2 class="text-white text-4xl md:text-4xl font-bold mb-4">{contactData.title}</h2>
             </div>
 
             <div class="grid lg:grid-cols-2 gap-12">
                 <div class="flex flex-col gap-8">
                     <div class="w-full h-64 rounded-2xl overflow-hidden">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1934.8100337221547!2d-78.64239719002339!3d-1.2817527045675063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMcKwMTYnNTQuNSJTIDc4wrAzOCczMi40Ilc!5e1!3m2!1ses-419!2sec!4v1766792647557!5m2!1ses-419!2sec" 
-                            class="w-full h-full border-none" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade" 
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1934.8100337221547!2d-78.64239719002339!3d-1.2817527045675063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMcKwMTYnNTQuNSJTIDc4wrAzOCczMi40Ilc!5e1!3m2!1ses-419!2sec!4v1766792647557!5m2!1ses-419!2sec"
+                            class="w-full h-full border-none"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
                             title="Ubicación del taller"
                         ></iframe>
                     </div>
                 </div>
 
                 <div class="grid sm:grid-cols-2 gap-6">
-                    {
-                        contactInfo.map((item) => (
-                            <div class="flex items-start gap-4">
-                                <div class="bg-(--card-background) p-3 rounded-full text-(--primary) shrink-0">
-                                    <Icon name={item.icon} class="size-5" />
-                                </div>
-                                <div class="flex-1">
-                                    <h4 class="text-white text-lg md:text-base font-bold mb-1">
-                                        {item.title}
-                                    </h4>
-                                    <div class="flex items-center gap-2">
-                                        <p class="text-gray-400 text-base md:text-sm mt-1">
-                                            {item.info}
-                                        </p>
-                                        {(item.title === 'Contacto' ||
-                                            item.title === 'Redes Sociales') && (
-                                            <button
-                                                class="copy-btn text-gray-500 hover:text-(--primary) transition-colors cursor-pointer mt-1"
-                                                data-copy={item.info}
-                                                title="Copiar"
+                    {contactInfo.map((item) => (
+                        <div class="flex items-start gap-4">
+                            <div class="bg-(--card-background) p-3 rounded-full text-(--primary) shrink-0">
+                                <Icon name={item.icon} class="size-5" />
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-white text-lg md:text-base font-bold mb-1">
+                                    {item.title}
+                                </h3>
+                                <div class="flex items-center gap-2">
+                                    <p class="text-gray-400 text-base md:text-sm mt-1">
+                                        {item.href ? (
+                                            <a
+                                                href={item.href}
+                                                class="hover:text-white underline underline-offset-4 transition-colors"
                                             >
-                                                <Icon name="lucide:copy" class="size-4" />
-                                            </button>
+                                                {item.info}
+                                            </a>
+                                        ) : (
+                                            item.info
                                         )}
-                                    </div>
-                                    {item.extra && (
-                                        <p class="text-(--primary) text-sm md:text-xs font-bold mt-1">
-                                            {item.extra}
-                                        </p>
+                                    </p>
+                                    {(item.title === 'Contacto' ||
+                                        item.title === 'Redes Sociales') && (
+                                        <button
+                                            class="copy-btn text-gray-500 hover:text-(--primary) transition-colors cursor-pointer mt-1"
+                                            data-copy={item.info}
+                                            title="Copiar"
+                                        >
+                                            <Icon name="lucide:copy" class="size-4" />
+                                        </button>
                                     )}
                                 </div>
+                                {item.extra && (
+                                    <p class="text-(--primary) text-sm md:text-xs font-bold mt-1">
+                                        {item.extra}
+                                    </p>
+                                )}
                             </div>
-                        ))
-                    }
+                        </div>
+                    ))}
                 </div>
             </div>
         </div>

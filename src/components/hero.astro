@@ -7,18 +7,21 @@ import img3 from '@/assets/img_carousel/img3.webp';
 const slides = [
     {
         image: img1,
+        alt: 'Soldador trabajando un perfil metálico entre chispas',
         title: 'Precisión y calidad en metal',
         description:
             'Trabajos sólidos, con acabados profesionales y elaborados para durar, cuidando cada detalle desde el corte hasta el montaje final.',
     },
     {
         image: img2,
+        alt: 'Operario soldando una viga de acero en un taller',
         title: 'Servicios a tu medida',
         description:
             'Asesoría técnica, planificación y ejecución de proyectos según tus necesidades y el espacio disponible.',
     },
     {
         image: img3,
+        alt: 'Soldador uniendo varillas de acero en un banco de trabajo',
         title: 'Nuestros productos',
         description:
             'Puertas metálicas, rejas de seguridad, ventanales, cerramientos y estructuras especiales para todo tipo de uso.',
@@ -26,51 +29,59 @@ const slides = [
 ];
 ---
 
-<div
-    class="w-full flex justify-center pb-0 pl-4 pt-4 pr-4 md:pl-6 md:pt-6 md:pr-6 lg:pl-8 lg:pt-8 lg:pr-8"
->
+<div class="w-full flex justify-center pb-0 pl-4 pt-4 pr-4 md:pl-6 md:pt-6 md:pr-6 lg:pl-8 lg:pt-8 lg:pr-8">
     <!-- Container -->
     <div
         class="w-full max-w-7xl rounded-2xl md:rounded-[2.5rem] overflow-hidden relative min-h-140 group bg-surface-darker"
         id="hero-carousel"
     >
-        {
-            slides.map((slide, index) => (
-                <div
-                    class:list={[
-                        'absolute inset-0 transition-opacity duration-1000 ease-in-out',
-                        index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0',
-                    ]}
-                    data-slide
-                >
-                    <Image
-                        src={slide.image}
-                        alt={slide.title}
-                        loading={index === 0 ? 'eager' : 'lazy'}
-                        fetchpriority={index === 0 ? 'high' : 'auto'}
-                        class="absolute inset-0 z-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div class="absolute inset-0 z-10 bg-linear-to-t from-black via-black/60 to-transparent" />
-                    <div class="absolute inset-0 z-20 flex flex-col justify-end p-6 md:p-16">
-                        <div class="flex flex-col gap-6 max-w-2xl">
-                            <h1 class="text-white text-5xl md:text-6xl font-black md:leading-20 tracking-tight">
-                                {slide.title}
-                            </h1>
-                            <p class="text-gray-200 text-lg md:text-lg font-normal leading-relaxed max-w-lg pb-8 md:pb-0">
-                                {slide.description}
-                            </p>
-                        </div>
+        <h1 class="absolute top-6 left-6 md:top-10 md:left-16 z-30 rounded-full bg-(--primary) px-4 py-2 text-white text-xs min-[360px]:text-sm md:text-base font-bold">
+            Taller de metalmecánica en Ambato
+        </h1>
+        {slides.map((slide, index) => (
+            <div
+                class:list={[
+                    'absolute inset-0 transition-opacity duration-1000 ease-in-out',
+                    index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0',
+                ]}
+                data-slide
+            >
+                <Image
+                    src={slide.image}
+                    alt={slide.alt}
+                    widths={[640, 960, 1280, 1890]}
+                    sizes="(min-width: 1344px) 1280px, 100vw"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={index === 0 ? 'high' : 'auto'}
+                    class="absolute inset-0 z-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 z-10 bg-linear-to-t from-black via-black/60 to-transparent" />
+                <div class="absolute inset-0 z-20 flex flex-col justify-end p-6 md:p-16">
+                    <div class="flex flex-col gap-6 max-w-2xl">
+                        <h2 class="text-white text-5xl md:text-6xl font-black md:leading-20 tracking-tight">
+                            {slide.title}
+                        </h2>
+                        <p class="text-gray-200 text-lg md:text-lg font-normal leading-relaxed max-w-lg pb-8 md:pb-0">
+                            {slide.description}
+                        </p>
                     </div>
                 </div>
-            ))
-        }
+            </div>
+        ))}
 
         <!-- Indicadores de slides -->
-        <div id="carousel-indicators" class="absolute left-1/2 -translate-x-1/2 bottom-6 z-30 flex gap-2">
+        <div
+            id="carousel-indicators"
+            class="absolute left-1/2 -translate-x-1/2 bottom-6 z-30 flex gap-2"
+        >
             {slides.map((_, idx) => (
                 <span
                     class="w-3 h-3 rounded-full border border-white transition-colors duration-300"
-                    style={idx === 0 ? 'background:var(--primary);' : 'background:rgba(255,255,255,0.6);'}
+                    style={
+                        idx === 0
+                            ? 'background:var(--primary);'
+                            : 'background:rgba(255,255,255,0.6);'
+                    }
                     data-indicator
                 ></span>
             ))}
@@ -80,7 +91,7 @@ const slides = [
 
 <script>
     const slides = document.querySelectorAll('[data-slide]');
-    const indicators = document.querySelectorAll('[data-indicator]');
+    const indicators = document.querySelectorAll<HTMLElement>('[data-indicator]');
     let currentSlide = 0;
     const totalSlides = slides.length;
     const intervalTime = 10000;

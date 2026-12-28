@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '@/assets/logo.png';
+
 const links = [
     { href: '#services', text: 'Servicios' },
     { href: '#about', text: 'Sobre nosotros' },
@@ -7,30 +10,31 @@ const links = [
 ];
 ---
 
-<header
-    class="sticky top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b-2 border-(--primary)/20 bg-(--surface-darker)"
->
-    <div
-        class="subheader max-w-7xl flex justify-center md:justify-between items-center mx-4 md:m-auto py-2 md:p-4 rounded-full [&.header-scroll-custom-css]:bg-(--surface-darker)/80 [&.header-scroll-custom-css]:backdrop-blur-md"
-    >
+<header class="sticky top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b-2 border-(--primary)/20 bg-(--surface-darker)">
+    <div class="subheader max-w-7xl flex justify-center md:justify-between items-center mx-4 md:m-auto py-2 md:p-4 rounded-full [&.header-scroll-custom-css]:bg-(--surface-darker)/80 [&.header-scroll-custom-css]:backdrop-blur-md">
         <a href="#" class="logo flex items-center gap-3 no-underline">
-            <img src="/svg_white.svg" alt="Logo" class="h-12" />
+            <Image
+                src={logo}
+                alt=""
+                width={48}
+                densities={[1, 2, 3]}
+                loading="eager"
+                class="h-12 w-auto"
+            />
             <span class="text-xl font-bold">VM Metalmecánica</span>
         </a>
         <nav class="nav hidden md:block">
             <ul class="flex list-none gap-2">
-                {
-                    links.map((link) => (
-                        <li>
-                            <a
-                                href={link.href}
-                                class="no-underline p-3 rounded-full transition-all duration-200 ease-in-out hover:bg-(--primary)"
-                            >
-                                {link.text}
-                            </a>
-                        </li>
-                    ))
-                }
+                {links.map((link) => (
+                    <li>
+                        <a
+                            href={link.href}
+                            class="no-underline p-3 rounded-full transition-all duration-200 ease-in-out hover:bg-(--primary)"
+                        >
+                            {link.text}
+                        </a>
+                    </li>
+                ))}
             </ul>
         </nav>
     </div>
