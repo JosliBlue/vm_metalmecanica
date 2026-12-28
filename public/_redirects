@@ -1,0 +1,3 @@
+# layout.astro se publicaba por error como página
+/layout / 301
+/layout/ / 301

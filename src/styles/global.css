@@ -1,36 +1,15 @@
-
 @import 'tailwindcss';
-
-.product-card .group-hover\\:absolute.group-hover\\:inset-0 {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    height: 100% !important;
-    position: absolute !important;
-    top: 0;
-    left: 0;
-    margin-top: 0 !important;
-    border-radius: 0 !important;
-    gap: 0.75rem !important;
-}
-
-.product-card .group-hover\\:bg-black\\/70 {
-    background-color: rgba(0,0,0,0.7) !important;
-}
-
-.product-card .group-hover\\:opacity-60 {
-    opacity: 0.6 !important;
-}
 
 :root,
 html {
     color-scheme: dark;
-    --primary: #b01e38;
-    --background: #0f0809;
-    --surface: #1c0a0a;
-    --surface-darker: #080404;
-    --card-background: #1a1012;
+    --primary: #bf0811;
+    --background: #0a0a0a;
+    --surface: #111111;
+    --surface-darker: #000000;
+    --card-background: #1a1a1a;
 
     scroll-behavior: smooth;
+    /* La cabecera fija no debe tapar los títulos al saltar a una sección */
+    scroll-padding-top: 2rem;
 }

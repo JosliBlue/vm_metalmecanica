@@ -7,28 +7,19 @@ const services = [
         title: 'Fabricación de Metal',
         description:
             'Soldadura estructural, rejas, protecciones de seguridad y reparaciones industriales.',
-        features: [
-            'Rejas y Cercos',
-            'Reparaciones Estructurales',
-            'Soldadura MIG',
-        ],
+        features: ['Rejas y Cercos', 'Reparaciones Estructurales', 'Soldadura MIG'],
     },
     {
         icon: 'lucide:key',
         title: 'Servicios de Cerrajería',
-        description:
-            'Apertura de emergencias 24/7, instalación de cerraduras de alta seguridad.',
-        features: [
-            'Apertura de Emergencia 24/7',
-            'Instalación de cerraduras',
-        ],
+        description: 'Apertura de emergencias 24/7, instalación de cerraduras de alta seguridad.',
+        features: ['Apertura de Emergencia 24/7', 'Instalación de cerraduras'],
     },
     {
         icon: 'lucide:palette',
         title: 'Proyectos Personalizados',
-        description:
-            'Trabajo en menor y mayor medida con metal, madera o mixtas.',
-        features: ['Muebles', 'Estructuras','Trabajos personalizados'],
+        description: 'Trabajo en menor y mayor medida con metal, madera o mixtas.',
+        features: ['Muebles', 'Estructuras', 'Trabajos personalizados'],
     },
 ];
 ---
@@ -38,9 +29,7 @@ const services = [
         <div class="w-full max-w-7xl flex flex-col gap-10">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div class="flex flex-col gap-2">
-                    <span
-                        class="text-(--primary) font-bold tracking-wider uppercase text-base md:text-sm"
-                    >
+                    <span class="text-(--primary) font-bold tracking-wider uppercase text-base md:text-sm">
                         Nuestra Experiencia
                     </span>
                     <h2 class="text-white text-4xl md:text-4xl font-bold leading-tight">
@@ -53,7 +42,9 @@ const services = [
                 </p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {services.map((service) => <ServiceCard {...service} />)}
+                {services.map((service) => (
+                    <ServiceCard {...service} />
+                ))}
             </div>
         </div>
     </div>

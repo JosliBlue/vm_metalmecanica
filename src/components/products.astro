@@ -15,26 +15,30 @@ const productCategories = [
     {
         icon: 'lucide:door-open',
         title: 'Puertas',
-        items: ['Puertas metálicas','Puertas mixtas(madera-metal)'],
+        items: ['Puertas metálicas', 'Puertas mixtas(madera-metal)'],
         image: img1,
+        alt: 'Puerta metálica gris de entrada entre muros de piedra',
     },
     {
         icon: 'lucide:shield',
         title: 'Rejas',
-        items: ['Rejas fijas','Protección para ventanas y puertas'],
+        items: ['Rejas fijas', 'Protección para ventanas y puertas'],
         image: img2,
+        alt: 'Portón de rejas negras con detalles de forja',
     },
     {
         icon: 'lucide:columns',
         title: 'Estructuras',
         items: ['Estructuras metálicas', 'Cerramientos', 'Techos metálicos'],
         image: img3,
+        alt: 'Estructura metálica negra con techo',
     },
     {
         icon: 'lucide:frame',
         title: 'Ventanales & Marcos',
         items: ['Ventanas metálicas', 'Marcos estructurales'],
         image: img4,
+        alt: 'Ventana con protección metálica blanca',
     },
 ];
 ---
@@ -44,9 +48,7 @@ const productCategories = [
         <div class="w-full max-w-7xl flex flex-col gap-12">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div class="flex flex-col gap-2">
-                    <span
-                        class="text-(--primary) font-bold tracking-wider uppercase text-base md:text-sm"
-                    >
+                    <span class="text-(--primary) font-bold tracking-wider uppercase text-base md:text-sm">
                         {productsData.badge}
                     </span>
                     <h2 class="text-white text-4xl md:text-4xl font-bold leading-tight">
@@ -59,7 +61,9 @@ const productCategories = [
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {productCategories.map((category) => <ProductCard {...category} />)}
+                {productCategories.map((category) => (
+                    <ProductCard {...category} />
+                ))}
             </div>
         </div>
     </div>
